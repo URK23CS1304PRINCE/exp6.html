@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Calculator App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+    }
+    h1 {
+      background-color: black;
+      color: white;
+      padding: 15px;
+    }
+    input {
+      margin: 5px;
+      padding: 7px;
+      width: 100px;
+      text-align: center;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    .result-box {
+      display: inline-block;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      width: 180px;
+    }
+    .room { background: #003366; }
+    .accessories { background: #2E8B57; }
+    .emergency { background: #007070; }
+    .saving { background: #C2185B; }
+  </style>
+</head>
+<body>
+
+  <h1>Budget Calculator App</h1>
+
+  <p>Enter Amount that you want to Manage</p>
+  <input type="number" id="amount" value="15000"><br>
+
+  <p>How would you like to divide your money?</p>
+  Room Rent(%) <input type="number" id="room" value="35">
+  Accessories(%) <input type="number" id="accessories" value="15">
+  Emergency(%) <input type="number" id="emergency" value="20">
+  Saving(%) <input type="number" id="saving" value="30"><br>
+
+  <button id="evaluate">Evaluate My Money</button>
+
+  <div id="results">
+    <div class="result-box room">Room Rent<br>Rs.0.00</div>
+    <div class="result-box accessories">Accessories<br>Rs.0.00</div>
+    <div class="result-box emergency">Emergency<br>Rs.0.00</div>
+    <div class="result-box saving">Saving<br>Rs.0.00</div>
+  </div>
+
+  <!-- jQuery library -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function(){
+      $("#evaluate").click(function(){
+        let amount = parseFloat($("#amount").val());
+        let room = parseFloat($("#room").val());
+        let accessories = parseFloat($("#accessories").val());
+        let emergency = parseFloat($("#emergency").val());
+        let saving = parseFloat($("#saving").val());
+
+        let totalPercent = room + accessories + emergency + saving;
+
+        if(totalPercent !== 100){
+          alert("Percentages must add up to 100!");
+          return;
+        }
+
+        let roomVal = (amount * room / 100).toFixed(2);
+        let accessoriesVal = (amount * accessories / 100).toFixed(2);
+        let emergencyVal = (amount * emergency / 100).toFixed(2);
+        let savingVal = (amount * saving / 100).toFixed(2);
+
+        $(".room").html("Room Rent<br>Rs." + roomVal);
+        $(".accessories").html("Accessories<br>Rs." + accessoriesVal);
+        $(".emergency").html("Emergency<br>Rs." + emergencyVal);
+        $(".saving").html("Saving<br>Rs." + savingVal);
+      });
+    });
+  </script>
+</body>
+</html>
